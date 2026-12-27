@@ -29,7 +29,7 @@ export class App {
   messages: ChatMessage[] = [];
   isLoading = false;
 
-  private apiUrl = 'http://127.0.0.1:8000/ask';
+  private apiUrl = 'https://fintech-rag-backend.onrender.com/ask';
 
   constructor(
   private http: HttpClient,
