@@ -1,0 +1,104 @@
+<div class="app-container">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">F</div>
+      <div>
+        <h2>FinAssist AI</h2>
+        <span>Financial Customer Support</span>
+      </div>
+    </div>
+
+    <div class="status">
+      <span class="status-dot"></span>
+      AI Assistant Online
+    </div>
+  </header>
+
+  <main class="chat-container">
+    <div class="welcome" *ngIf="messages.length === 0">
+      <div class="welcome-icon">✦</div>
+      <h1>How can I help you today?</h1>
+      <p>
+        Ask me anything about savings accounts, UPI payments,
+        credit cards, personal loans and fixed deposits.
+      </p>
+
+      <div class="suggestions">
+        <button (click)="question = 'What is the refund timeline for failed UPI transactions?'">
+          UPI refund timeline
+        </button>
+        <button (click)="question = 'What documents are required for KYC?'">
+          KYC requirements
+        </button>
+        <button (click)="question = 'What are the benefits of a fixed deposit?'">
+          Fixed deposits
+        </button>
+        <button (click)="question = 'How can I apply for a personal loan?'">
+          Personal loans
+        </button>
+      </div>
+    </div>
+
+    <div class="messages" *ngIf="messages.length > 0">
+      <div class="message-card" *ngFor="let message of messages">
+        <div class="user-message">
+          <div class="avatar user-avatar">Y</div>
+          <div class="message-content">
+            <span class="message-label">You</span>
+            <p>{{ message.question }}</p>
+          </div>
+        </div>
+
+        <div class="ai-message">
+          <div class="avatar ai-avatar">✦</div>
+          <div class="message-content">
+            <span class="message-label">FinAssist AI</span>
+
+            <div *ngIf="message.loading" class="loading">
+              <span></span><span></span><span></span>
+              <small>Searching financial documents...</small>
+            </div>
+
+            <p *ngIf="!message.loading"
+               [class.error-text]="message.error">
+              {{ message.answer }}
+            </p>
+
+            <div class="sources"
+                 *ngIf="!message.loading && message.sources.length > 0">
+              <h4>📚 Retrieved references</h4>
+
+              <div class="source-item" *ngFor="let source of message.sources">
+                <span>PDF</span>
+                <div>
+                  <strong>{{ source.file }}</strong>
+                  <small>Page {{ source.page }}</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="input-area">
+    <form (ngSubmit)="askQuestion()">
+      <input
+        type="text"
+        name="question"
+        [(ngModel)]="question"
+        placeholder="Ask your financial question..."
+        [disabled]="isLoading"
+        autocomplete="off"
+      />
+
+      <button type="submit"
+              [disabled]="!question.trim() || isLoading">
+        {{ isLoading ? 'Thinking...' : 'Send ➤' }}
+      </button>
+    </form>
+
+    <p>Powered by RAG · Gemini AI · ChromaDB</p>
+  </footer>
+</div>
