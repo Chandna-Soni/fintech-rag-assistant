@@ -9,7 +9,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 INPUT_FILE = PROJECT_ROOT / "backend" / "processed" / "embedded_chunks.json"
 DB_PATH = PROJECT_ROOT / "backend" / "chroma_db"
 
-COLLECTION_NAME = "fintech_knowledge_base"
+COLLECTION_NAME = "fintech_knowledge_base_gemini"
 
 
 def store_embeddings():
