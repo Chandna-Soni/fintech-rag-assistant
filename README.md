@@ -1,4 +1,10 @@
+## Live Demo
 
+Frontend: https://fintech-rag-assistant.vercel.app
+
+Backend API: https://fintech-rag-backend.onrender.com
+
+API Documentation: https://fintech-rag-backend.onrender.com/docs
 # FinTech RAG Customer Support Assistant
 
 An AI-powered customer support application that answers FinTech questions using information retrieved from policy and support documents.
